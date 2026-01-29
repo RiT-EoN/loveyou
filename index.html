@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    background:
+        radial-gradient(circle at top, #ff9acb 0%, transparent 45%),
+        radial-gradient(circle at bottom, #ff3f6c 0%, transparent 50%),
+        linear-gradient(135deg, #120012, #2b002b, #ff1e56);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+}
+
+/* card */
+.box{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    width:90%;
+    max-width:320px;
+    z-index:2;
+    box-shadow:0 0 35px rgba(255,80,150,0.6);
+}
+
+button{
+    padding:12px 22px;
+    font-size:16px;
+    border:none;
+    border-radius:30px;
+    margin:10px;
+    cursor:pointer;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+#no{
+    background:#999;
+    color:white;
+    position:absolute;
+}
+
+/* floating hearts */
+.heart{
+    position:absolute;
+    animation:float 6s linear infinite;
+    z-index:1;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);opacity:0;}
+    to{transform:translateY(-10vh);opacity:1;}
+}
+
+/* final text */
+.final{
+    color:#ffd1dc;
+    font-size:2.6rem;
+    text-align:center;
+    text-shadow:
+        0 0 10px #ff4d6d,
+        0 0 25px #ff1e56,
+        0 0 45px #ff85a1;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box" id="box">
+    <h2>Do you love me? ❤️</h2>
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const music = document.getElementById("music");
+
+/* NO button random jump */
+function moveNoRandom(){
+    const padding = 20;
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNoRandom);
+noBtn.addEventListener("mousemove", moveNoRandom);
+noBtn.addEventListener("touchstart", moveNoRandom);
+noBtn.addEventListener("click", e => {
+    e.preventDefault();
+    moveNoRandom();
+});
+
+/* YES click */
+yesBtn.addEventListener("click", () => {
+
+    music.play();
+
+    if (navigator.vibrate) {
+        navigator.vibrate([200,100,200,100,400]);
+    }
+
+    document.body.innerHTML =
+        "<div class='final'>Love you 3000 ❤️</div>";
+});
+
+/* hearts */
+setInterval(()=>{
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (Math.random()*20 + 10) + "px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
