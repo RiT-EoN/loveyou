@@ -1,3 +1,9 @@
+## 🔍 SEO Keywords
+
+interactive proposal website, romantic proposal page, love proposal html css javascript,
+funny proposal website, github pages love project, do you love me website
+
+
 # 💌 For You - Interactive Proposal Page
 
 <p align="center">
